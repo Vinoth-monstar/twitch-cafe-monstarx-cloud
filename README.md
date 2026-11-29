@@ -12,7 +12,9 @@ English and Tamil are available. Malay and Chinese are temporarily hidden while 
 
 All 113 images are included in `public/assets/`: 65 supplied slide crops, 37 larger company-profile photographs, and 11 new client-supplied coffee photographs. `src/data/assets.json` records provenance, dimensions, and size. The homepage highlights the client's coffee with a dedicated photography section and three featured coffee drinks. Existing menu items are unchanged; ingredient notes and the separate Tuesday note are not published as menu items or specials.
 
-The new photographs are optimized WebP files and travel with the GitHub source, so MonstarX needs no separate upload step. To re-import the supplied photographs locally (requires Python and Pillow):
+MonstarX's GitHub sync skips binary files ([platform documentation](https://docs.monstarx.com/integrations/github/)). The 11 new client photographs therefore use self-contained, UTF-8 SVG files that embed the optimized WebP photo bytes. Every SVG is under 400,000 bytes, has no external image dependency, and preserves the photo's quality and dimensions. `src/data/assets.json` points to these text SVGs so they can sync with the code. The companion `.webp` files remain in GitHub as originals; the new photos do not depend on those binary files being available in MonstarX. Existing company-profile images are unchanged.
+
+To re-import the supplied photographs and regenerate the SVGs locally (requires Python and Pillow):
 
 ```bash
 python3 scripts/import-coffee-photos.py --source-dir /path/to/twitch-cafe-logo
@@ -40,7 +42,7 @@ Use an available port when the original local website is also running, for examp
 ## Validate changes
 
 ```bash
-npm run check:assets             # checks every bundled image and its dimensions
+npm run check:assets             # checks all images and the 11 self-contained text SVGs
 npm run typecheck
 npm run build                    # the native Cloudflare Worker build
 ```
@@ -48,6 +50,8 @@ npm run build                    # the native Cloudflare Worker build
 Application copy and menu items live in `src/data/cafe.ts`. The main design system is `src/styles.css`; `src/cloud-features.css` styles the retained account features. Current hours, menu prices, public contact details, and delivery URLs remain owner-supplied values. SEO/GEO settings continue to be managed from MonstarX's SEO/GEO tab.
 
 Verified on 28 November 2026: asset integrity, TypeScript, the native Worker build, and a Wrangler deployment dry run passed. HTTP checks covered all 113 bundled images, public and account-access pages, and permanent redirects for the old design URLs. Browser checks covered 320, 390, 768, and 1440 pixel layouts, English/Tamil switching, menu filters, enquiry edits, mobile navigation, and the coffee photography. A fresh browser session reported no console warnings or errors. The retained account and private-draft flows were previously verified with synthetic accounts in a local database. No remote account or database was used for those tests.
+
+Verified on 29 November 2026: all 11 client SVGs returned HTTP 200 as `image/svg+xml`, embedded the original WebP bytes exactly, and appeared unchanged in the Worker build. The asset check also passed in a copy of the source with all 11 companion binary WebPs removed, matching the reported sync failure. TypeScript and the Worker build passed. MonstarX Preview must still be checked after syncing the new SVG files.
 
 The existing owner settings have search indexing disabled, so the managed `/sitemap.xml` intentionally returns 404. Enable indexing and set the production URL in MonstarX's SEO/GEO settings when ready for search discovery.
 

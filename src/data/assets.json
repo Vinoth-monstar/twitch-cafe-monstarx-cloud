@@ -918,102 +918,102 @@
     "bytes": 135292
   },
   "client-latte-art": {
-    "src": "/assets/client-latte-art.webp",
+    "src": "/assets/client-latte-art.svg",
     "width": 720,
     "height": 1280,
     "originalWidth": 720,
     "originalHeight": 1280,
     "source": "Client-supplied coffee photograph: Product-3.jpeg",
-    "bytes": 54784
+    "bytes": 73211
   },
   "client-coffee-and-cookie": {
-    "src": "/assets/client-coffee-and-cookie.webp",
+    "src": "/assets/client-coffee-and-cookie.svg",
     "width": 720,
     "height": 1280,
     "originalWidth": 720,
     "originalHeight": 1280,
     "source": "Client-supplied coffee photograph: Product-4.jpeg",
-    "bytes": 175938
+    "bytes": 234747
   },
   "client-spanish-latte": {
-    "src": "/assets/client-spanish-latte.webp",
+    "src": "/assets/client-spanish-latte.svg",
     "width": 858,
     "height": 1280,
     "originalWidth": 858,
     "originalHeight": 1280,
     "source": "Client-supplied coffee photograph: Product-5.jpeg",
-    "bytes": 74506
+    "bytes": 99507
   },
   "client-sunlit-latte": {
-    "src": "/assets/client-sunlit-latte.webp",
+    "src": "/assets/client-sunlit-latte.svg",
     "width": 720,
     "height": 1280,
     "originalWidth": 720,
     "originalHeight": 1280,
     "source": "Client-supplied coffee photograph: Product-6.jpeg",
-    "bytes": 29732
+    "bytes": 39807
   },
   "client-dirty-latte": {
-    "src": "/assets/client-dirty-latte.webp",
+    "src": "/assets/client-dirty-latte.svg",
     "width": 720,
     "height": 1280,
     "originalWidth": 720,
     "originalHeight": 1280,
     "source": "Client-supplied coffee photograph: Product-7.jpeg",
-    "bytes": 40326
+    "bytes": 53931
   },
   "client-latte-and-shadow": {
-    "src": "/assets/client-latte-and-shadow.webp",
+    "src": "/assets/client-latte-and-shadow.svg",
     "width": 720,
     "height": 1280,
     "originalWidth": 720,
     "originalHeight": 1280,
     "source": "Client-supplied coffee photograph: Product-8.jpeg",
-    "bytes": 29582
+    "bytes": 39607
   },
   "client-iced-coffee": {
-    "src": "/assets/client-iced-coffee.webp",
+    "src": "/assets/client-iced-coffee.svg",
     "width": 1016,
     "height": 1280,
     "originalWidth": 1016,
     "originalHeight": 1280,
     "source": "Client-supplied coffee photograph: product-1.jpeg",
-    "bytes": 83134
+    "bytes": 111014
   },
   "client-signature-drink": {
-    "src": "/assets/client-signature-drink.webp",
+    "src": "/assets/client-signature-drink.svg",
     "width": 720,
     "height": 1280,
     "originalWidth": 720,
     "originalHeight": 1280,
     "source": "Client-supplied coffee photograph: product-10.jpeg",
-    "bytes": 45580
+    "bytes": 60939
   },
   "client-espresso-craft": {
-    "src": "/assets/client-espresso-craft.webp",
+    "src": "/assets/client-espresso-craft.svg",
     "width": 1206,
     "height": 1082,
     "originalWidth": 1206,
     "originalHeight": 1082,
     "source": "Client-supplied coffee photograph: product-11.jpeg",
-    "bytes": 77870
+    "bytes": 103994
   },
   "client-coffee-beans": {
-    "src": "/assets/client-coffee-beans.webp",
+    "src": "/assets/client-coffee-beans.svg",
     "width": 720,
     "height": 1280,
     "originalWidth": 720,
     "originalHeight": 1280,
     "source": "Client-supplied coffee photograph: product-2.jpeg",
-    "bytes": 54060
+    "bytes": 72243
   },
   "client-coffee-preparation": {
-    "src": "/assets/client-coffee-preparation.webp",
+    "src": "/assets/client-coffee-preparation.svg",
     "width": 974,
     "height": 1280,
     "originalWidth": 974,
     "originalHeight": 1280,
     "source": "Client-supplied coffee photograph: product-9.jpeg",
-    "bytes": 79752
+    "bytes": 106499
   }
 }
