@@ -53,7 +53,13 @@ Verified on 28 November 2026: asset integrity, TypeScript, the native Worker bui
 
 Verified on 29 November 2026: all 11 client SVGs returned HTTP 200 as `image/svg+xml`, embedded the original WebP bytes exactly, and appeared unchanged in the Worker build. The asset check also passed in a copy of the source with all 11 companion binary WebPs removed, matching the reported sync failure. TypeScript and the Worker build passed. MonstarX Preview must still be checked after syncing the new SVG files.
 
-The existing owner settings have search indexing disabled, so the managed `/sitemap.xml` intentionally returns 404. Enable indexing and set the production URL in MonstarX's SEO/GEO settings when ready for search discovery.
+## Search, AI discovery and sharing
+
+The canonical site address is `https://twitchcafepj.com`. Titles, descriptions, canonical links, Open Graph, X/Twitter cards, crawler policy, sitemap, business identity and `/llms.txt` are maintained in MonstarX’s SEO/GEO settings. Those settings write `src/seo.config.ts`; do not edit that generated file or replace the managed discovery routes. Settings saved in Preview require republishing before visitors receive them.
+
+The sharing card is a real 1200 × 630 JPEG at `/og/twitch-cafe.jpg`. Its bytes are stored in the text module `src/data/social-image.ts` and served by a server route, so MonstarX can sync the image without importing a binary file. The original JPEG is in `public/social/twitch-cafe.jpg`; `design/og-card.html` contains its layout. After re-rendering the JPEG, run `python3 scripts/package-social-image.py` to update the served source. The square business logo is a self-contained text SVG at `/assets/twitch-cafe-logo.svg`.
+
+The five public café pages should be indexable. Account, sign-in, password, API, old design aliases and discovery/image endpoints are excluded from the page sitemap. Private account routes remain protected by their existing server guards. Verify the managed private-route classification as well as the owner’s indexability switch before publication: an incorrectly derived private route will stay noindex even when global indexing is enabled. Search Console verification tokens must come from the owner’s actual Google/Bing properties.
 
 ## Deploy to Cloudflare Workers
 

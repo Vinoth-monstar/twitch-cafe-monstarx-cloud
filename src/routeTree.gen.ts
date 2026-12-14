@@ -24,6 +24,7 @@ import { Route as SignupRouteImport } from './routes/signup'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as StoryRouteImport } from './routes/story'
 import { Route as VisitRouteImport } from './routes/visit'
+import { Route as OgTwitchCafeDotjpgRouteImport } from './routes/og.twitch-cafe[.]jpg'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
 import { Route as ApiFilesSplatRouteImport } from './routes/api/files.$'
 
@@ -102,6 +103,11 @@ const VisitRoute = VisitRouteImport.update({
   path: '/visit',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OgTwitchCafeDotjpgRoute = OgTwitchCafeDotjpgRouteImport.update({
+  id: '/og/twitch-cafe.jpg',
+  path: '/og/twitch-cafe.jpg',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
@@ -129,6 +135,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/story': typeof StoryRoute
   '/visit': typeof VisitRoute
+  '/og/twitch-cafe.jpg': typeof OgTwitchCafeDotjpgRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/files/$': typeof ApiFilesSplatRoute
 }
@@ -148,6 +155,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/story': typeof StoryRoute
   '/visit': typeof VisitRoute
+  '/og/twitch-cafe.jpg': typeof OgTwitchCafeDotjpgRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/files/$': typeof ApiFilesSplatRoute
 }
@@ -168,6 +176,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/story': typeof StoryRoute
   '/visit': typeof VisitRoute
+  '/og/twitch-cafe.jpg': typeof OgTwitchCafeDotjpgRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/files/$': typeof ApiFilesSplatRoute
 }
@@ -189,6 +198,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/story'
     | '/visit'
+    | '/og/twitch-cafe.jpg'
     | '/api/auth/$'
     | '/api/files/$'
   fileRoutesByTo: FileRoutesByTo
@@ -208,6 +218,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/story'
     | '/visit'
+    | '/og/twitch-cafe.jpg'
     | '/api/auth/$'
     | '/api/files/$'
   id:
@@ -227,6 +238,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/story'
     | '/visit'
+    | '/og/twitch-cafe.jpg'
     | '/api/auth/$'
     | '/api/files/$'
   fileRoutesById: FileRoutesById
@@ -247,6 +259,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StoryRoute: typeof StoryRoute
   VisitRoute: typeof VisitRoute
+  OgTwitchCafeDotjpgRoute: typeof OgTwitchCafeDotjpgRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiFilesSplatRoute: typeof ApiFilesSplatRoute
 }
@@ -358,6 +371,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VisitRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/og/twitch-cafe.jpg': {
+      id: '/og/twitch-cafe.jpg'
+      path: '/og/twitch-cafe.jpg'
+      fullPath: '/og/twitch-cafe.jpg'
+      preLoaderRoute: typeof OgTwitchCafeDotjpgRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/auth/$': {
       id: '/api/auth/$'
       path: '/api/auth/$'
@@ -391,6 +411,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   StoryRoute: StoryRoute,
   VisitRoute: VisitRoute,
+  OgTwitchCafeDotjpgRoute: OgTwitchCafeDotjpgRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiFilesSplatRoute: ApiFilesSplatRoute,
 }
