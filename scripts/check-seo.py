@@ -16,7 +16,7 @@ parser.add_argument('--canonical', default='https://twitchcafepj.com')
 args = parser.parse_args()
 base = args.base_url.rstrip('/')
 canonical = args.canonical.rstrip('/')
-public_paths = ['/', '/menu', '/story', '/gather', '/visit']
+public_paths = ['/', '/menu', '/story', '/gather', '/visit', '/work-from-cafe-pj']
 
 
 def fetch(path, method='GET', headers=None):
@@ -74,18 +74,25 @@ for path in public_paths + ['/menu?category=espresso']:
     url = canonical + path.split('?')[0]
     assert page.canonicals == [url], (path, page.canonicals)
     assert 'noindex' not in page.meta['robots'], f'{path} is incorrectly noindex'
-    assert 1 <= len(page.title) <= 70, (path, page.title)
-    assert 80 <= len(page.meta['description']) <= 165, path
+    assert 1 <= len(page.title) <= 60, (path, page.title)
+    assert 80 <= len(page.meta['description']) <= 125, path
     assert page.h1_count == 1, (path, page.h1_count)
     assert page.meta['og:title'] == page.title, path
     assert page.meta['og:description'] == page.meta['description'], path
     assert page.meta['og:url'] == url, path
-    assert page.meta['og:image'] == canonical + '/og/twitch-cafe.jpg', path
+    assert page.meta['og:image'] == canonical + '/og/twitch-cafe.jpg?v=2', path
     assert page.meta['og:image:alt'], path
     assert page.meta['og:locale'] == 'en_MY', path
     assert page.meta['twitter:card'] == 'summary_large_image', path
     assert page.meta['twitter:image'] == page.meta['og:image'], path
     assert any(item.get('name') == 'Twitch Cafe PJ' for item in page.structured), path
+    if path == '/work-from-cafe-pj':
+        faqs = [item for item in page.structured if item.get('@type') == 'FAQPage']
+        assert len(faqs) == 1 and len(faqs[0]['mainEntity']) == 5, faqs
+        visible = body.decode('utf-8')
+        for item in faqs[0]['mainEntity']:
+            assert item['name'] in visible, item['name']
+            assert item['acceptedAnswer']['text'] in visible, item['name']
     if '?' not in path:
         assert page.title not in titles, f'Duplicate page title: {page.title}'
         titles.add(page.title)
@@ -98,7 +105,7 @@ for path in ['/account', '/login', '/signup', '/forgot-password', '/reset-passwo
     assert 'noindex' in page.meta['robots'], f'{path} must remain noindex'
 print('Account and password pages remain noindex.')
 
-body, headers = fetch('/og/twitch-cafe.jpg')
+body, headers = fetch('/og/twitch-cafe.jpg?v=2')
 assert headers['content-type'].startswith('image/jpeg') and body.startswith(b'\xff\xd8')
 head_body, head_headers = fetch('/og/twitch-cafe.jpg', method='HEAD')
 assert not head_body and int(head_headers['content-length']) == len(body)
@@ -122,4 +129,4 @@ for path in public_paths:
     assert f']({canonical}{path})' in llms, path
 for path in ['/account', '/login', '/signup', '/atelier', '/nocturne']:
     assert f']({canonical}{path})' not in llms, path
-print('Sitemap lists exactly five public pages; robots.txt and llms.txt agree.')
+print('Sitemap lists exactly six public pages; robots.txt and llms.txt agree.')

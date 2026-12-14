@@ -112,8 +112,9 @@ export function HomePage() {
               With family artwork on the walls and a little green in every
               corner, there’s room to settle in and simply be.
             </p>
-            <PageLink to="/visit" design={design} secondary>
-              Step inside Twitch
+            <p>{t('Looking for a work-friendly café in PJ? Bring a laptop or plan an informal coffee meeting at Twitch Cafe in Section 19, Petaling Jaya.')}</p>
+            <PageLink to="/work-from-cafe-pj" design={design} secondary>
+              Work from Twitch
             </PageLink>
             <div className="space-qualities">
               <span>Slow mornings</span>
@@ -180,7 +181,7 @@ function NocturneHero() {
       <div className="nocturne-shade" />
       <div className="nocturne-hero-content page-wrap">
         <div>
-          <Eyebrow light>{t("Good coffee, good company · Section 19")}</Eyebrow>
+          <Eyebrow light>{t("Twitch Cafe PJ · Petaling Jaya")}</Eyebrow>
           <h1>
             {language === "en" ? (
               <>

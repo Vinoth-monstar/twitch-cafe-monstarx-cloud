@@ -25,6 +25,7 @@ export const cafe = {
 export const navigation = [
   { label: "Our story", to: "/story" },
   { label: "The menu", to: "/menu" },
+  { label: "Work & meet", to: "/work-from-cafe-pj" },
   { label: "Gather here", to: "/gather" },
 ] as const;
 

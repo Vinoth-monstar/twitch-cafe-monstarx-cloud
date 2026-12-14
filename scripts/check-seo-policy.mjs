@@ -23,13 +23,13 @@ const bootstrap = compile('src/data/public-seo.ts')
   .replace(/from ['"]@\/lib\/monstarx\/seo['"]/, () => `from ${JSON.stringify(managedUrl)}`)
 await import(moduleUrl(bootstrap))
 
-for (const path of ['/', '/menu', '/story', '/gather', '/visit']) {
+for (const path of ['/', '/menu', '/story', '/gather', '/visit', '/work-from-cafe-pj']) {
   assert.equal(seo.pageSeo(path).noindex, false, path)
 }
 assert.equal(seo.pageSeo('/account').noindex, true)
 assert.equal(seo.pageSeo('/login').noindex, true)
 assert.equal(seo.pageSeo('/future-private-page').noindex, true)
-assert.equal((seo.sitemapXml(seo.appPagePaths()).match(/<loc>/g) || []).length, 5)
+assert.equal((seo.sitemapXml(seo.appPagePaths()).match(/<loc>/g) || []).length, 6)
 assert.ok(seo.llmsTxt(seo.appPagePaths()).includes('## Pages'))
 
 seo.seoConfig.pages.find((page) => page.path === '/menu').noindex = true

@@ -13,6 +13,7 @@ export type PublicPath =
   | "/nocturne"
   | "/story"
   | "/menu"
+  | "/work-from-cafe-pj"
   | "/gather"
   | "/visit";
 
