@@ -26,13 +26,33 @@ export const seo: SeoConfig = {
   "indexable": true,
   "robots": {
     "mode": "allow",
-    "disallow": [],
+    "disallow": [
+      "/account",
+      "/login",
+      "/signup",
+      "/forgot-password",
+      "/reset-password",
+      "/api/"
+    ],
     "aiCrawlers": "allow",
     "custom": ""
   },
   "sitemap": {
     "enabled": true,
-    "exclude": [],
+    "exclude": [
+      "/account",
+      "/login",
+      "/signup",
+      "/forgot-password",
+      "/reset-password",
+      "/atelier",
+      "/nocturne",
+      "/robots.txt",
+      "/sitemap.xml",
+      "/llms.txt",
+      "/og",
+      "/api"
+    ],
     "extra": []
   },
   "llms": {
