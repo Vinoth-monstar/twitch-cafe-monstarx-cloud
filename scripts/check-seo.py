@@ -36,6 +36,8 @@ class Page(HTMLParser):
         self.in_json = False
         self.json_text = ''
         self.structured = []
+        self.in_main = False
+        self.main_text = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -49,12 +51,16 @@ class Page(HTMLParser):
             self.in_title = True
         if tag == 'h1':
             self.h1_count += 1
+        if tag == 'main':
+            self.in_main = True
         if tag == 'script' and attrs.get('type') == 'application/ld+json':
             self.in_json, self.json_text = True, ''
 
     def handle_endtag(self, tag):
         if tag == 'title':
             self.in_title = False
+        if tag == 'main':
+            self.in_main = False
         if tag == 'script' and self.in_json:
             self.structured.append(json.loads(self.json_text))
             self.in_json = False
@@ -64,6 +70,8 @@ class Page(HTMLParser):
             self.title += data
         if self.in_json:
             self.json_text += data
+        if self.in_main and not self.in_json:
+            self.main_text.append(data)
 
 
 titles = set()
@@ -89,7 +97,7 @@ for path in public_paths + ['/menu?category=espresso']:
     if path == '/work-from-cafe-pj':
         faqs = [item for item in page.structured if item.get('@type') == 'FAQPage']
         assert len(faqs) == 1 and len(faqs[0]['mainEntity']) == 5, faqs
-        visible = body.decode('utf-8')
+        visible = ' '.join(page.main_text)
         for item in faqs[0]['mainEntity']:
             assert item['name'] in visible, item['name']
             assert item['acceptedAnswer']['text'] in visible, item['name']
