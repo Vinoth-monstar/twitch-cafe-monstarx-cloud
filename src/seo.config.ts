@@ -19,7 +19,7 @@ export const seo: SeoConfig = {
   ],
   "locale": "en-MY",
   "themeColor": "#15291f",
-  "image": "/og/twitch-cafe.jpg",
+  "image": "https://twitchcafepj.com/og/twitch-cafe.jpg",
   "imageAlt": "Twitch Cafe PJ — Good coffee. Better company. Iced coffee at 3 Two Square, Section 19, Petaling Jaya.",
   "twitterSite": "",
   "twitterCard": "summary_large_image",
@@ -186,7 +186,22 @@ export const seo: SeoConfig = {
     "/visit"
   ],
   "privatePaths": [
-    "/account"
+    "/",
+    "/account",
+    "/atelier",
+    "/forgot-password",
+    "/gather",
+    "/llms.txt",
+    "/login",
+    "/menu",
+    "/nocturne",
+    "/og/twitch-cafe.jpg",
+    "/reset-password",
+    "/robots.txt",
+    "/signup",
+    "/sitemap.xml",
+    "/story",
+    "/visit"
   ]
 }
 
