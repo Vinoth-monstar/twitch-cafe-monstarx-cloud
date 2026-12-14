@@ -83,7 +83,11 @@ export const seo: SeoConfig = {
   "pages": [
     {
       "path": "/",
-      "title": "Twitch Cafe"
+      "title": "Coffee & Bakes in Section 19, Petaling Jaya",
+      "description": "Discover Twitch Cafe in Section 19, Petaling Jaya. Enjoy thoughtfully prepared coffee, comforting food and bakes at 3 Two Square. Explore our menu and visit.",
+      "changefreq": "monthly",
+      "priority": 1,
+      "summary": "Twitch Cafe PJ is an independent neighbourhood cafe at 3 Two Square in Section 19, Petaling Jaya, Selangor, Malaysia. It serves coffee, signature drinks, savoury food and bakes."
     },
     {
       "path": "/account",
@@ -101,7 +105,11 @@ export const seo: SeoConfig = {
     },
     {
       "path": "/gather",
-      "title": "Gather here"
+      "title": "Small Gatherings & Workshops in Petaling Jaya",
+      "description": "Plan a small gathering, private celebration, workshop or collaboration at Twitch Cafe PJ. Share your idea and confirm dates and arrangements directly with us.",
+      "changefreq": "monthly",
+      "priority": 0.7,
+      "summary": "Twitch Cafe PJ welcomes enquiries for small group gatherings, private events, workshops, bulk drinks and collaborations. Details are discussed directly with the cafe; preparing a message or saving a draft does not confirm a booking."
     },
     {
       "path": "/llms.txt"
@@ -113,7 +121,11 @@ export const seo: SeoConfig = {
     },
     {
       "path": "/menu",
-      "title": "The menu"
+      "title": "Coffee, Food & Bakes Menu",
+      "description": "Explore espresso coffee, Spanish Latte, Tiramisu Latte, matcha, savoury favourites and bakes at Twitch Cafe PJ. Selections vary with availability.",
+      "changefreq": "weekly",
+      "priority": 0.8,
+      "summary": "The Twitch Cafe PJ menu includes espresso coffee from The Hub Coffee Roasters, signature drinks, matcha, savoury favourites and bakes. Menu selections and availability vary; current prices should be confirmed with the cafe."
     },
     {
       "path": "/nocturne",
@@ -137,11 +149,19 @@ export const seo: SeoConfig = {
     },
     {
       "path": "/story",
-      "title": "Our story"
+      "title": "Our Story: From Brisbane to Petaling Jaya",
+      "description": "Meet Twitch Cafe PJ: a neighbourhood cafe inspired by years in Australia, comforting Malaysian flavours and the people who make every coffee stop feel like home.",
+      "changefreq": "monthly",
+      "priority": 0.6,
+      "summary": "Twitch Cafe PJ is inspired by the founders’ years in Australia and the flavours of home. The cafe brings thoughtfully prepared coffee and comforting food to its neighbourhood in Petaling Jaya."
     },
     {
       "path": "/visit",
-      "title": "Visit us"
+      "title": "Visit Us at 3 Two Square, Section 19",
+      "description": "Find Twitch Cafe PJ at A-05-LG2, 3 Two Square, Section 19, Petaling Jaya. Get Google Maps directions and connect with the cafe for current opening hours.",
+      "changefreq": "monthly",
+      "priority": 0.9,
+      "summary": "Twitch Cafe PJ is at A-05-LG2, 3 Two Square, Section 19, Petaling Jaya, Selangor, Malaysia. The visit page links to Google Maps and official social profiles; confirm current opening hours with the cafe."
     }
   ],
   "paths": [
