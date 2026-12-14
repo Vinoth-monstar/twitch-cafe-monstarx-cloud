@@ -61,9 +61,11 @@ The sharing card is a real 1200 × 630 JPEG at `/og/twitch-cafe.jpg`. Its bytes 
 
 The five public café pages should be indexable. Account, sign-in, password, API, old design aliases and discovery/image endpoints are excluded from the page sitemap. Private account routes remain protected by their existing server guards. Verify the managed private-route classification as well as the owner’s indexability switch before publication: an incorrectly derived private route will stay noindex even when global indexing is enabled. Search Console verification tokens must come from the owner’s actual Google/Bing properties.
 
-On 14 December 2026, the owner explicitly approved correcting the generated `privatePaths` list after MonstarX incorrectly classified every public route as private. The guarded list is `/account`; sign-in/password pages also retain their explicit noindex settings. No authentication guard was changed. MonstarX can regenerate this list, so verify it after syncing and publishing.
+On 14 December 2026, the owner explicitly approved correcting the generated `privatePaths` list after MonstarX incorrectly classified every public route as private. MonstarX does not import the generated SEO config correction through GitHub, so `src/data/public-seo.ts` applies that correction to the shared config at router startup. It removes only the five verified public café paths from automatic private classification; explicit owner noindex settings and account guards remain unchanged. This keeps managed metadata, sitemap and llms.txt consistent even when MonstarX regenerates its list. New routes are not automatically made public.
 
 Run `python3 scripts/check-seo.py --base-url http://localhost:3004` against a built Worker to check the real server output: distinct page metadata, public-page indexing, private-page noindex, canonical menu URLs, social image GET/HEAD, business JSON-LD, exactly five sitemap URLs, robots.txt and llms.txt. The normal dev preview intentionally returns noindex and is not suitable for this production crawl-policy check.
+
+Run `node scripts/check-seo-policy.mjs` to reproduce MonstarX classifying every path as private and verify that the startup correction preserves owner exclusions, the global indexing switch, account privacy and future private routes.
 
 ## Deploy to Cloudflare Workers
 
