@@ -219,7 +219,8 @@ export const seo: SeoConfig = {
     "/signup",
     "/sitemap.xml",
     "/story",
-    "/visit"
+    "/visit",
+    "/work-from-cafe-pj"
   ],
   "privatePaths": [
     "/",
@@ -237,7 +238,8 @@ export const seo: SeoConfig = {
     "/signup",
     "/sitemap.xml",
     "/story",
-    "/visit"
+    "/visit",
+    "/work-from-cafe-pj"
   ]
 }
 
