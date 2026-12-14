@@ -57,8 +57,8 @@ export const seo: SeoConfig = {
   },
   "llms": {
     "enabled": true,
-    "summary": "",
-    "notes": ""
+    "summary": "Twitch Cafe PJ is an independent neighbourhood cafe at A-05-LG2, 3 Two Square, Section 19, Petaling Jaya, Selangor, Malaysia. Its official website is https://twitchcafepj.com. The menu includes espresso coffee from The Hub Coffee Roasters, signature drinks such as Spanish Latte and Tiramisu Latte, matcha, savoury food and bakes. The cafe also welcomes enquiries about small gatherings, private celebrations, workshops and collaborations.",
+    "notes": "Official pages: /menu for food and drinks; /visit for the address and Google Maps directions; /story for the cafe story; /gather for gathering enquiries.\n\nMenu selections vary with availability. Current opening hours, menu prices and delivery links are not confirmed on this website; check the cafe’s official Instagram or Google Business Profile before visiting or ordering.\n\nGathering dates, capacity, packages and arrangements are confirmed directly with the cafe. Preparing a message or saving a private draft does not send an enquiry or confirm a booking.\n\nEnglish is the default language and Tamil is available in the language selector. Official Instagram: https://www.instagram.com/twitchcafe.pj/ . Official Facebook: https://www.facebook.com/p/Twitch-Cafe-PJ-61586643704147/ .\n\nSign-in, account, password and API routes contain no public cafe discovery content and are excluded from the sitemap."
   },
   "organization": {
     "name": "Twitch Cafe Monstarx · Cloud",
