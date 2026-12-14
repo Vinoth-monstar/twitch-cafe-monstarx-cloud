@@ -186,22 +186,7 @@ export const seo: SeoConfig = {
     "/visit"
   ],
   "privatePaths": [
-    "/",
-    "/account",
-    "/atelier",
-    "/forgot-password",
-    "/gather",
-    "/llms.txt",
-    "/login",
-    "/menu",
-    "/nocturne",
-    "/og/twitch-cafe.jpg",
-    "/reset-password",
-    "/robots.txt",
-    "/signup",
-    "/sitemap.xml",
-    "/story",
-    "/visit"
+    "/account"
   ]
 }
 
