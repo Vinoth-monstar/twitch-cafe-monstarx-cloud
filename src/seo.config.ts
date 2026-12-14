@@ -6,19 +6,24 @@
 import type { SeoConfig } from '@/lib/monstarx/seo'
 
 export const seo: SeoConfig = {
-  "siteUrl": "",
-  "siteName": "Twitch Cafe Monstarx · Cloud",
-  "defaultTitle": "Twitch Cafe Monstarx · Cloud",
-  "titleTemplate": "%s · Twitch Cafe Monstarx · Cloud",
-  "defaultDescription": "",
-  "keywords": [],
-  "locale": "en",
-  "themeColor": "",
+  "siteUrl": "https://twitchcafepj.com",
+  "siteName": "Twitch Cafe PJ",
+  "defaultTitle": "Twitch Cafe PJ | Coffee & Bakes in Section 19",
+  "titleTemplate": "%s · Twitch Cafe PJ",
+  "defaultDescription": "Discover Twitch Cafe in Section 19, Petaling Jaya. Enjoy thoughtfully prepared coffee, comforting food and bakes at 3 Two Square. Explore our menu and visit.",
+  "keywords": [
+    "Twitch Cafe PJ",
+    "cafe Petaling Jaya",
+    "coffee Section 19",
+    "cafe 3 Two Square"
+  ],
+  "locale": "en-MY",
+  "themeColor": "#15291f",
   "image": null,
   "imageAlt": "",
   "twitterSite": "",
   "twitterCard": "summary_large_image",
-  "indexable": false,
+  "indexable": true,
   "robots": {
     "mode": "allow",
     "disallow": [],
