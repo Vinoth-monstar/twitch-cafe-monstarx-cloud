@@ -132,6 +132,9 @@ export const seo: SeoConfig = {
       "title": "Nocturne"
     },
     {
+      "path": "/og/twitch-cafe.jpg"
+    },
+    {
       "path": "/reset-password",
       "title": "Reset password",
       "noindex": true
@@ -174,6 +177,7 @@ export const seo: SeoConfig = {
     "/login",
     "/menu",
     "/nocturne",
+    "/og/twitch-cafe.jpg",
     "/reset-password",
     "/robots.txt",
     "/signup",
@@ -191,6 +195,7 @@ export const seo: SeoConfig = {
     "/login",
     "/menu",
     "/nocturne",
+    "/og/twitch-cafe.jpg",
     "/reset-password",
     "/robots.txt",
     "/signup",
